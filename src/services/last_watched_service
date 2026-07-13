@@ -1,0 +1,26 @@
+from pyspark.sql import Window
+from pyspark.sql.functions import row_number
+
+
+def get_last_watched_per_user(spark):
+
+    events = spark.table(
+        "streampro.silver.silver_events"
+    )
+
+    window_spec = (
+        Window
+        .partitionBy("user_id")
+        .orderBy(events.event_ts.desc())
+    )
+
+    return (
+        events
+        .withColumn(
+            "rn",
+            row_number().over(window_spec)
+        )
+        .filter("rn = 1")
+        .drop("rn")
+    )
+    

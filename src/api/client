@@ -1,0 +1,34 @@
+import requests
+
+
+class LastWatchedApiClient:
+    def __init__(self, base_url: str, api_key: str):
+        self.base_url = base_url
+        self.api_key = api_key
+
+    def update_last_watched(
+        self,
+        user_id: str,
+        video_id: str
+    ):
+        payload = {
+            "userId": user_id,
+            "lastWatchedVideoId": video_id
+        }
+
+        headers = {
+            "Authorization": f"Bearer {self.api_key}",
+            "Content-Type": "application/json"
+        }
+
+        response = requests.post(
+            f"{self.base_url}/users/last-watched",
+            json=payload,
+            headers=headers,
+            timeout=30
+        )
+
+        response.raise_for_status()
+
+        return response.json()
+`

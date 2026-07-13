@@ -1,0 +1,82 @@
+# scripts/send_last_watched.py
+
+import logging
+
+from src.api.client import LastWatchedApiClient
+from src.services.last_watched_service import get_last_watched_per_user
+
+# ------------------------------------------------------------------------------
+# Logging
+# ------------------------------------------------------------------------------
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(message)s"
+)
+
+logger = logging.getLogger(__name__)
+
+# ------------------------------------------------------------------------------
+# Configuration
+# ------------------------------------------------------------------------------
+
+API_BASE_URL = "https://api.example.com"
+API_KEY = "secret-token"
+
+# ------------------------------------------------------------------------------
+# Main
+# ------------------------------------------------------------------------------
+
+
+def main():
+
+    logger.info("Starting last watched video update process")
+
+    client = LastWatchedApiClient(
+        base_url=API_BASE_URL,
+        api_key=API_KEY
+    )
+
+    last_watched_df = get_last_watched_per_user(spark)
+
+    success_count = 0
+    failure_count = 0
+
+    for row in last_watched_df.collect():
+
+        user_id = row["user_id"]
+        video_id = row["video_id"]
+
+        try:
+            client.update_last_watched(
+                user_id=user_id,
+                video_id=video_id
+            )
+
+            success_count += 1
+
+            logger.info(
+                "Updated user=%s last_video=%s",
+                user_id,
+                video_id
+            )
+
+        except Exception as ex:
+
+            failure_count += 1
+
+            logger.exception(
+                "Failed to update user=%s video=%s",
+                user_id,
+                video_id
+            )
+
+    logger.info(
+        "Process completed. Success=%s Failure=%s",
+        success_count,
+        failure_count
+    )
+
+
+if __name__ == "__main__":
+    main()
