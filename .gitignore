@@ -1,0 +1,11 @@
+# Local Spark / Delta dev artifacts
+spark-warehouse/
+metastore_db/
+derby.log
+/tmp/streampro-warehouse/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/

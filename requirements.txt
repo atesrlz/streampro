@@ -1,0 +1,19 @@
+# StreamPro local development dependencies
+#
+# The production data pipeline runs on Databricks (DBR 14.0+ / Spark 3.5+ with
+# Unity Catalog). These pins let the medallion pipeline logic and the external
+# API integration run locally on open-source Spark + Delta Lake for development
+# and testing. PySpark 4.0 is used because it officially supports the Java 21
+# runtime shipped in the Cloud Agent base image.
+
+# --- Data pipeline (local Spark / Delta) ---
+pyspark==4.0.0
+delta-spark==4.0.0
+
+# --- External API integration (src/, scripts/) ---
+requests==2.32.3
+
+# --- Notebooks & tooling ---
+jupyter==1.1.1
+nbconvert==7.16.4
+pytest==8.3.4
